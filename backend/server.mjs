@@ -3,10 +3,16 @@ import cors from 'cors';
 import { Limrun } from '@limrun/api';
 
 if (!process.env.LIM_API_KEY) throw new Error('Set LIM_API_KEY in the backend environment.');
+if (!process.env.ACCESS_TOKEN) throw new Error('Set ACCESS_TOKEN in the backend environment.');
 const lim = new Limrun();
 const app = express();
-app.use(cors({origin: '*', methods: ['GET','POST','OPTIONS'], allowedHeaders: ['Content-Type']}));
+app.use(cors({origin: '*', methods: ['GET','POST','OPTIONS'], allowedHeaders: ['Content-Type','Authorization']}));
 app.use(express.json({limit:'8kb'}));
+app.use((req,res,next)=>{
+  if(req.path==='/health' && req.method==='GET') return next();
+  if(req.get('authorization') !== `Bearer ${process.env.ACCESS_TOKEN}`) return res.status(401).json({error:'Unauthorized.'});
+  next();
+});
 const sessions = new Map();
 app.get('/health', (_req,res)=>res.json({ok:true,provider:'limrun',platform:'ios'}));
 app.post('/sessions/start', async (_req,res)=>{

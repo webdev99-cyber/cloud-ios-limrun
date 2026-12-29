@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root=path.dirname(new URL(import.meta.url).pathname);
 const api=process.env.PUBLIC_BACKEND_URL||'http://127.0.0.1:8787';
-const result=await build({entryPoints:[path.join(root,'frontend/player.jsx')],bundle:true,format:'iife',platform:'browser',target:['chrome110','safari16'],write:false,minify:true,define:{'window.CLOUD_IOS_API':JSON.stringify(api)},loader:{'.css':'text'}});
+const result=await build({entryPoints:[path.join(root,'frontend/player.jsx')],bundle:true,format:'iife',platform:'browser',target:['chrome110','safari16'],write:false,minify:true,define:{'window.CLOUD_IOS_API':JSON.stringify(api),'window.CLOUD_IOS_AUTH':JSON.stringify(process.env.CLIENT_ACCESS_TOKEN||'')},loader:{'.css':'text'}});
 let html=fs.readFileSync(path.join(root,'client.html'),'utf8');
 html=html.replace('<!-- PLAYER_BUNDLE -->',`<script>${result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')}<\/script>`);
 const dist=path.join(root,'dist');fs.mkdirSync(dist,{recursive:true});

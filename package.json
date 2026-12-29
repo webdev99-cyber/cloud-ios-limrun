@@ -1,0 +1,9 @@
+{
+  "name": "cloud-ios-data-page",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"build:client": "node build.mjs", "start": "node backend/server.mjs"},
+  "dependencies": {"@limrun/api": "latest", "@limrun/ui": "latest", "cors": "^2.8.5", "express": "^5.1.0", "react": "^19.1.0", "react-dom": "^19.1.0"},
+  "devDependencies": {"esbuild": "^0.25.0"}
+}

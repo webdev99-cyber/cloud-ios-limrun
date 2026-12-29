@@ -9,6 +9,8 @@ A standalone, single-line `data:text/html` player for a hosted iOS simulator. Th
 - `LIM_API_KEY` and `ACCESS_TOKEN` are configured as Render environment secrets.
 - `dist/ios-emulator.txt` is generated locally with the live backend URL and client access token. Treat this file as private; do not commit or post its contents.
 
+Opening the data URL automatically starts the iOS session. The page shows only a loading state and the live phone; closing or leaving it asks the backend to stop the session.
+
 To regenerate the one-line data URL after changing the frontend, run:
 
 ```sh

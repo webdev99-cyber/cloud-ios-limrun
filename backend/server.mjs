@@ -20,8 +20,11 @@ app.post('/sessions/start', async (_req,res)=>{
     const instance = await lim.androidInstances.create({
       wait:true,
       reuseIfExists:false,
-      metadata:{displayName:'Cloud Android with F-Droid',labels:{app:'cloud-android-data-page',session:crypto.randomUUID()}},
-      spec:{model:'phone',inactivityTimeout:'30m',hardTimeout:'2h',initialAssets:[{kind:'App',source:'URL',url:'https://f-droid.org/repo/org.fdroid.fdroid_2000053.apk'}]}
+      metadata:{displayName:'Cloud Android with F-Droid and Aurora',labels:{app:'cloud-android-data-page',session:crypto.randomUUID()}},
+      spec:{model:'phone',inactivityTimeout:'30m',hardTimeout:'2h',initialAssets:[
+        {kind:'App',source:'URL',url:'https://f-droid.org/repo/org.fdroid.fdroid_2000053.apk'},
+        {kind:'App',source:'URL',url:'https://f-droid.org/repo/com.aurora.store_76.apk'}
+      ]}
     });
     const id=instance.metadata.id;
     const endpointWebSocketUrl=instance.status.endpointWebSocketUrl;

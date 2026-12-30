@@ -1,6 +1,6 @@
-# Cloud iOS — Limrun standalone simulator
+# Cloud Android — Limrun standalone emulator
 
-A standalone, single-line `data:text/html` player for a hosted iOS simulator. The Limrun player is bundled directly into the page and connects over WebSocket + WebRTC. It uses no iframe and does not redirect the page. This project is separate from OneFileBrowser.
+A standalone, single-line `data:text/html` player for a hosted Android emulator with F-Droid preinstalled. The Limrun player is bundled directly into the page and connects over WebSocket + WebRTC. It uses no iframe and does not redirect the page. This project is separate from OneFileBrowser.
 
 ## Live setup
 
@@ -9,7 +9,7 @@ A standalone, single-line `data:text/html` player for a hosted iOS simulator. Th
 - `LIM_API_KEY` and `ACCESS_TOKEN` are configured as Render environment secrets.
 - `dist/ios-emulator.txt` is generated locally with the live backend URL and client access token. Treat this file as private; do not commit or post its contents.
 
-Opening the data URL automatically starts the iOS session. The page shows only a loading state and the live phone; closing or leaving it asks the backend to stop the session.
+Opening the data URL automatically starts the Android session. The page shows only a loading state and the live Android phone with F-Droid; closing or leaving it asks the backend to stop the session.
 
 To regenerate the one-line data URL after changing the frontend, run:
 

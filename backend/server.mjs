@@ -1,19 +1,25 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'node:fs';
 import { Limrun } from '@limrun/api';
 
 if (!process.env.LIM_API_KEY) throw new Error('Set LIM_API_KEY in the backend environment.');
 if (!process.env.ACCESS_TOKEN) throw new Error('Set ACCESS_TOKEN in the backend environment.');
 const lim = new Limrun();
+// Build the player once at startup, without any URL or token inside it.
+process.env.PLAYER_RUNTIME_CONFIG='1';
+await import('../build.mjs');
+const playerHtml=fs.readFileSync(new URL('../client-built.html',import.meta.url),'utf8');
 const app = express();
 app.use(cors({origin: '*', methods: ['GET','POST','OPTIONS'], allowedHeaders: ['Content-Type','Authorization']}));
 app.use(express.json({limit:'8kb'}));
 app.use((req,res,next)=>{
-  if(req.path==='/health' && req.method==='GET') return next();
+  if((req.path==='/health' || req.path==='/player') && req.method==='GET') return next();
   if(req.get('authorization') !== `Bearer ${process.env.ACCESS_TOKEN}`) return res.status(401).json({error:'Unauthorized.'});
   next();
 });
 app.get('/health', (_req,res)=>res.json({ok:true,provider:'limrun',platform:'android'}));
+app.get('/player', (_req,res)=>res.set('Cache-Control','no-cache').type('html').send(playerHtml));
 app.post('/sessions/start', async (_req,res)=>{
   try {
     const instance = await lim.androidInstances.create({

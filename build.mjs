@@ -8,7 +8,7 @@ const require=createRequire(import.meta.url);
 const uiRoot=path.dirname(require.resolve('@limrun/ui/package.json'));
 const remoteControlCss=fs.readFileSync(path.join(uiRoot,'dist/index.css'),'utf8');
 const api=process.env.PUBLIC_BACKEND_URL||'http://127.0.0.1:8787';
-const result=await build({entryPoints:[path.join(root,'frontend/player.jsx')],bundle:true,format:'iife',platform:'browser',target:['chrome110','safari16'],write:false,minify:true,define:{'window.CLOUD_IOS_API':JSON.stringify(api),'window.CLOUD_IOS_AUTH':JSON.stringify(process.env.CLIENT_ACCESS_TOKEN||'')},loader:{'.css':'text'}});
+const result=await build({entryPoints:[path.join(root,'frontend/player.jsx')],bundle:true,format:'iife',platform:'browser',target:['chrome110','safari16'],write:false,minify:true,define:process.env.PLAYER_RUNTIME_CONFIG?{}:{'window.CLOUD_IOS_API':JSON.stringify(api),'window.CLOUD_IOS_AUTH':JSON.stringify(process.env.CLIENT_ACCESS_TOKEN||'')},loader:{'.css':'text'}});
 let html=fs.readFileSync(path.join(root,'client.html'),'utf8');
 const inlineBundle=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
 html=html.replace('<!-- PLAYER_BUNDLE -->',()=>`<script>${inlineBundle}</script>`);

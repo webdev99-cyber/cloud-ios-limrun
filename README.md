@@ -24,3 +24,13 @@ Open `dist/ios-emulator.txt` and copy its one full line into the browser address
 `backend/server.mjs` exposes `GET /health`, `POST /sessions/start`, and `POST /sessions/:id/stop`. Session endpoints require the bearer token; `/health` is public for Render health checks. Keep both environment secrets out of source control. The start endpoint reuses the emulator with the stable `persistent-aurora` label; the stop endpoint detaches the browser without deleting that device.
 
 Local backend setup uses `LIM_API_KEY` and `ACCESS_TOKEN`. The local player build also needs `CLIENT_ACCESS_TOKEN` set to the same value as `ACCESS_TOKEN` and `PUBLIC_BACKEND_URL` set to the backend origin.
+
+## Short address
+
+The backend serves the player at `GET /player`, built without any URL or token. To make a short `data:` address that loads it, run:
+
+```sh
+PUBLIC_BACKEND_URL=https://your-service.onrender.com CLIENT_ACCESS_TOKEN="$ACCESS_TOKEN" node short-url.mjs
+```
+
+Copy the line in `dist/short-url.txt`. Keep it private, because it contains the access token.
